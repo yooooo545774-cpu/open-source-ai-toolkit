@@ -4,263 +4,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PromptForge - AI Prompt Generator</title>
-<meta name="description" content="Create better AI prompts for ChatGPT, Claude and Gemini with PromptForge. Free and open source.">
-
+<meta name="description" content="PromptForge is a free open-source prompt builder for ChatGPT, Claude and Gemini.">
+<title>PromptForge — Build Better AI Prompts</title>
 <style>
 :root {
-  --bg: #0b1020;
-  --panel: #141c30;
-  --border: #26334c;
-  --text: #f1f5ff;
-  --muted: #9aa8c2;
-  --accent: #8b7cff;
-  --accent2: #43d9bd;
+  --bg:#090d19;--panel:#121a2b;--border:#26334a;
+  --text:#f4f6ff;--muted:#9ba9c0;--purple:#8b7cff;
+  --green:#42d9b8;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Inter, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
-
-header {
-  padding: 22px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-}
-
-.logo span { color: var(--accent); }
-
-.tag {
-  color: var(--accent2);
-  font-size: 13px;
-}
-
-main {
-  max-width: 1050px;
-  margin: 65px auto;
-  padding: 0 22px;
-}
-
-.hero { text-align: center; margin-bottom: 40px; }
-
-.hero h1 {
-  font-size: clamp(35px, 6vw, 55px);
-  margin-bottom: 14px;
-}
-
-.hero h1 span {
-  color: var(--accent);
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.generator {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 25px;
-}
-
-h2 { font-size: 19px; margin-top: 0; }
-
-label {
-  display: block;
-  margin: 18px 0 8px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  background: #0b1325;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  color: white;
-  font-size: 14px;
-  outline: none;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--accent);
-}
-
-textarea {
-  min-height: 95px;
-  resize: vertical;
-  font-family: inherit;
-}
-
-button {
-  border: none;
-  border-radius: 9px;
-  padding: 13px 18px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-button:hover { opacity: 0.85; transform: translateY(-1px); }
-
-.primary {
-  background: var(--accent);
-  color: white;
-  width: 100%;
-  margin-top: 22px;
-}
-
-.secondary {
-  background: #27344e;
-  color: white;
-}
-
-.output {
-  min-height: 330px;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  color: #dce5f8;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.output.empty { color: var(--muted); }
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 15px;
-}
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 35px 15px;
-  font-size: 13px;
-}
-
-@media(max-width: 750px) {
-  .generator { grid-template-columns: 1fr; }
-  main { margin-top: 40px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{height:75px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-size:23px;font-weight:800}.logo span{color:var(--purple)}
+header a{color:var(--muted);text-decoration:none;font-size:13px}
+.container{max-width:1100px;margin:auto;padding:45px 22px}
+.hero{text-align:center;padding:35px 0 45px}
+.tag{color:var(--green);font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(35px,6vw,58px);margin:18px 0}
+h1 span{color:var(--purple)}
+.hero p{color:var(--muted);line-height:1.7;max-width:550px;margin:auto}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:25px}
+h2{font-size:19px;margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:600;margin:17px 0 8px}
+input,select,textarea{width:100%;padding:13px;background:#0b1220;border:1px solid var(--border);border-radius:9px;color:white;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--purple)}
+textarea{min-height:90px;resize:vertical;font-family:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 16px;font-weight:700;transition:.2s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.primary{background:var(--purple);color:white;width:100%;margin-top:22px}
+.secondary{background:#26334a;color:white}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.examples button{font-size:12px}
+.output{min-height:310px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;color:#dce4f6;font-size:13px}
+.empty{color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.section-title{text-align:center;margin:65px 0 25px}
+.section-title p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:13px}
+.card h3{font-size:15px}.card p{color:var(--muted);font-size:13px;line-height:1.5}
+footer{text-align:center;border-top:1px solid var(--border);padding:30px;color:var(--muted);font-size:12px;margin-top:65px}
+footer a{color:var(--purple)}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}header{padding:0 20px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">Prompt<span>Forge</span></div>
-  <div class="tag">FREE & OPEN SOURCE</div>
+  <div class="logo">Prompt<span>Forge.</span></div>
+  <a href="https://github.com/yooooo545774-cpu/open-source-ai-toolkit">OPEN SOURCE ↗</a>
 </header>
 
-<main>
+<main class="container">
+<section class="hero">
+  <div class="tag">FREE AI PROMPT BUILDER</div>
+  <h1>Make AI work <span>smarter.</span></h1>
+  <p>Create clear, structured and powerful prompts for ChatGPT, Claude and Gemini. Free, simple and open source.</p>
+</section>
 
-  <section class="hero">
-    <h1>Build better <span>AI prompts.</span></h1>
-    <p>
-      Turn your ideas into powerful prompts for ChatGPT,
-      Claude and Gemini. Completely free.
-    </p>
+<div class="layout">
+  <section class="panel">
+    <h2>✨ Build your prompt</h2>
+
+    <label for="category">Category</label>
+    <select id="category">
+      <option>Business</option>
+      <option>School & Education</option>
+      <option>Programming</option>
+      <option>Marketing</option>
+      <option>Content Creation</option>
+      <option>Personal Productivity</option>
+      <option>General</option>
+    </select>
+
+    <label for="task">What do you want AI to do?</label>
+    <input id="task" placeholder="e.g. Create a business plan">
+
+    <label for="platform">AI platform</label>
+    <select id="platform">
+      <option>ChatGPT</option>
+      <option>Claude</option>
+      <option>Gemini</option>
+      <option>Any AI assistant</option>
+    </select>
+
+    <label for="role">AI's role</label>
+    <input id="role" placeholder="e.g. Experienced business consultant">
+
+    <label for="tone">Writing style</label>
+    <select id="tone">
+      <option>Professional</option>
+      <option>Friendly</option>
+      <option>Creative</option>
+      <option>Simple and clear</option>
+      <option>Detailed and analytical</option>
+    </select>
+
+    <label for="context">Additional context</label>
+    <textarea id="context" placeholder="Describe your goals, audience and requirements..."></textarea>
+
+    <button class="primary" onclick="generate()">Generate prompt →</button>
   </section>
 
-  <section class="generator">
+  <section class="panel">
+    <h2>🚀 Your prompt</h2>
+    <div id="output" class="output empty">Your generated prompt will appear here.
 
-    <div class="panel">
-      <h2>✨ Create your prompt</h2>
-
-      <label for="task">What do you want AI to do?</label>
-      <input id="task" placeholder="e.g. Create a marketing strategy">
-
-      <label for="platform">AI platform</label>
-      <select id="platform">
-        <option>ChatGPT</option>
-        <option>Claude</option>
-        <option>Gemini</option>
-        <option>Any AI assistant</option>
-      </select>
-
-      <label for="role">AI's role</label>
-      <input id="role" placeholder="e.g. Professional marketing expert">
-
-      <label for="tone">Writing style</label>
-      <select id="tone">
-        <option>Professional</option>
-        <option>Friendly</option>
-        <option>Creative</option>
-        <option>Simple and clear</option>
-        <option>Detailed and analytical</option>
-      </select>
-
-      <label for="context">Additional context</label>
-      <textarea id="context" placeholder="Describe your goals, audience or requirements..."></textarea>
-
-      <button class="primary" onclick="generatePrompt()">
-        Generate my prompt →
-      </button>
+Fill in the form and click Generate prompt.</div>
+    <div class="actions">
+      <button class="secondary" onclick="copyPrompt()">📋 Copy</button>
+      <button class="secondary" onclick="clearAll()">Clear</button>
     </div>
-
-    <div class="panel">
-      <h2>🚀 Your generated prompt</h2>
-
-      <div id="output" class="output empty">
-        Your improved prompt will appear here.
-
-        Fill in the form and click Generate my prompt.
-      </div>
-
-      <div class="actions">
-        <button class="secondary" onclick="copyPrompt()">📋 Copy prompt</button>
-        <button class="secondary" onclick="clearPrompt()">Clear</button>
-      </div>
-    </div>
-
   </section>
+</div>
+
+<section>
+  <div class="section-title">
+    <h2>Explore possibilities</h2>
+    <p>Discover what you can create with better prompts.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>💼 Business</h3><p>Create business plans, strategies and professional emails.</p></div>
+    <div class="card"><h3>📚 Education</h3><p>Understand difficult topics and improve your learning.</p></div>
+    <div class="card"><h3>💻 Coding</h3><p>Debug code, build applications and learn programming.</p></div>
+    <div class="card"><h3>📈 Marketing</h3><p>Generate campaigns, content ideas and marketing plans.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Quick examples</h2>
+    <p>Click an example to get started faster.</p>
+  </div>
+  <div class="examples">
+    <button class="secondary" onclick="example('Create a professional business plan for a new online store.','Business')">Business plan</button>
+    <button class="secondary" onclick="example('Explain a difficult school subject in simple language with examples.','School & Education')">Study helper</button>
+    <button class="secondary" onclick="example('Build a responsive website using HTML, CSS and JavaScript.','Programming')">Build a website</button>
+    <button class="secondary" onclick="example('Create 10 engaging social media content ideas for my brand.','Marketing')">Marketing ideas</button>
+  </div>
+</section>
 </main>
 
 <footer>
-  PromptForge · Free and open source · Built for everyone.
+  <p>PromptForge · Free and open source</p>
+  <p>Built for everyone. <a href="https://github.com/yooooo545774-cpu/open-source-ai-toolkit">View on GitHub</a></p>
 </footer>
 
 <script>
-function generatePrompt() {
-  const task = document.getElementById("task").value.trim();
-  const platform = document.getElementById("platform").value;
-  const role = document.getElementById("role").value.trim();
-  const tone = document.getElementById("tone").value;
-  const context = document.getElementById("context").value.trim();
+function generate(){
+ const task=document.getElementById('task').value.trim();
+ const category=document.getElementById('category').value;
+ const platform=document.getElementById('platform').value;
+ const role=document.getElementById('role').value.trim();
+ const tone=document.getElementById('tone').value;
+ const context=document.getElementById('context').value.trim();
 
-  if (!task) {
-    alert("Please describe what you want the AI to do.");
-    return;
-  }
+ if(!task){alert('Please enter a task first.');return;}
 
-  const prompt = `You are an AI assistant working with ${platform}.
+ const prompt=`You are working as an expert AI assistant using ${platform}.
 
-ROLE:
-${role || "Act as a knowledgeable and helpful expert."}
+CATEGORY:
+${category}
+
+YOUR ROLE:
+${role || 'Act as a knowledgeable expert in the relevant field.'}
 
 TASK:
 ${task}
@@ -269,49 +179,45 @@ WRITING STYLE:
 ${tone}
 
 ADDITIONAL CONTEXT:
-${context || "No additional context provided."}
+${context || 'No additional context provided.'}
 
 INSTRUCTIONS:
-1. Understand the task before answering.
-2. Provide an accurate and useful response.
-3. Organize your answer clearly.
-4. Avoid unnecessary information.
-5. If essential information is missing, ask clarifying questions.
-6. Deliver a high-quality result that directly addresses the task.
+1. Understand the task and its objective.
+2. Provide accurate and practical information.
+3. Structure your response clearly.
+4. Include relevant examples where useful.
+5. Avoid unnecessary information.
+6. Ask clarifying questions if essential details are missing.
 
-Now complete the task.`;
+Now complete the task to the highest possible standard.`;
 
-  const output = document.getElementById("output");
-  output.textContent = prompt;
-  output.classList.remove("empty");
+ const output=document.getElementById('output');
+ output.textContent=prompt;
+ output.classList.remove('empty');
 }
 
-async function copyPrompt() {
-  const output = document.getElementById("output");
-
-  if (output.classList.contains("empty")) {
-    alert("Generate a prompt first!");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(output.textContent);
-    alert("Prompt copied successfully!");
-  } catch {
-    alert("Copy failed. Please select and copy the text manually.");
-  }
+function example(task,category){
+ document.getElementById('task').value=task;
+ document.getElementById('category').value=category;
+ document.getElementById('role').value='Experienced professional in this field';
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function clearPrompt() {
-  document.getElementById("task").value = "";
-  document.getElementById("role").value = "";
-  document.getElementById("context").value = "";
+async function copyPrompt(){
+ const output=document.getElementById('output');
+ if(output.classList.contains('empty')){alert('Generate a prompt first.');return;}
+ try{
+  await navigator.clipboard.writeText(output.textContent);
+  alert('Prompt copied successfully!');
+ }catch(e){alert('Please copy the text manually.');}
+}
 
-  const output = document.getElementById("output");
-  output.textContent = "Your improved prompt will appear here.";
-  output.classList.add("empty");
+function clearAll(){
+ ['task','role','context'].forEach(id=>document.getElementById(id).value='');
+ const output=document.getElementById('output');
+ output.textContent='Your generated prompt will appear here.';
+ output.classList.add('empty');
 }
 </script>
-
 </body>
 </html>
