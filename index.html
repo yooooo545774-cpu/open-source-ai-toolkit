@@ -25,8 +25,10 @@ h1{font-size:clamp(2.6rem,7vw,4.7rem);line-height:1.05;letter-spacing:-3px;margi
 .btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none}
 .primary{background:linear-gradient(110deg,#a99aff,#7bdfc0);color:#11121b}
 .secondary{background:#ffffff0b;border:1px solid var(--line);color:white}
+.danger{background:#351c29;border:1px solid #71364e;color:#ffb6c8}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .actions{display:flex;justify-content:center;gap:12px;margin-top:25px;flex-wrap:wrap}
-.builder{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:25px 0 60px}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:25px 0 35px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}
 .panel h2{margin-top:0;font-size:1.2rem}
 .field{margin-bottom:16px}
@@ -39,6 +41,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--purple)}
 .hint,.muted{color:var(--muted);font-size:.85rem}
 .output-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .status{color:var(--mint);min-height:25px;margin-top:8px;font-size:.85rem}
+.history-section{padding:0 0 60px}
+.history-list{display:grid;gap:10px}
+.history-item{background:#0e101a;border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.history-item h3{font-size:.95rem;margin:0 0 4px;overflow-wrap:anywhere}
+.history-item p{margin:0;color:var(--muted);font-size:.8rem}
+.history-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.history-empty{color:var(--muted);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 .examples{padding-bottom:60px}
 .section-title{text-align:center;margin-bottom:25px}
 .section-title p{color:var(--muted)}
@@ -52,14 +61,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--purple)}
 .features{padding-bottom:55px}
 footer{border-top:1px solid #ffffff15;padding:25px 0;color:var(--muted);font-size:.85rem}
 @media(max-width:750px){.builder{grid-template-columns:1fr}.example-grid,.features{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.two,.example-grid,.features{grid-template-columns:1fr}.panel{padding:16px}nav{gap:10px;font-size:.85rem}}
+@media(max-width:500px){.two,.example-grid,.features{grid-template-columns:1fr}.panel{padding:16px}nav{gap:10px;font-size:.85rem}.history-item{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <a class="brand" href="#">Prompt<span>Forge</span> ✦</a>
-<nav><a href="#builder">Builder</a><a href="#examples">Examples</a><a href="https://github.com/yooooo545774-cpu/open-source-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav><a href="#builder">Builder</a><a href="#history">Saved</a><a href="#examples">Examples</a><a href="https://github.com/yooooo545774-cpu/open-source-ai-toolkit" target="_blank" rel="noopener">GitHub ↗</a></nav>
 </header>
 
 <main>
@@ -104,11 +113,17 @@ footer{border-top:1px solid #ffffff15;padding:25px 0;color:var(--muted);font-siz
 <div class="output-actions">
 <button class="btn secondary" id="copyBtn" type="button" disabled>Copy prompt</button>
 <button class="btn secondary" id="downloadBtn" type="button" disabled>Download .txt</button>
+<button class="btn primary" id="saveBtn" type="button" disabled>♡ Save prompt</button>
 <button class="btn secondary" id="clearBtn" type="button">Clear</button>
 </div>
 <div class="status" id="status" role="status"></div>
-<p class="hint">Privacy: prompt generation happens locally in your browser. This page does not send your form content to an AI service.</p>
+<p class="hint">Privacy: prompts and saved history stay in your browser. This page does not send your form content to an AI service.</p>
 </section>
+</section>
+
+<section class="history-section" id="history">
+<div class="section-title"><h2>♡ Your saved prompts</h2><p>Saved on this device and browser.</p></div>
+<div class="history-list" id="historyList"></div>
 </section>
 
 <section class="examples" id="examples">
@@ -135,7 +150,86 @@ footer{border-top:1px solid #ffffff15;padding:25px 0;color:var(--muted);font-siz
 <script>
 (() => {
 const $ = id => document.getElementById(id);
+const STORAGE_KEY = "promptforge-saved-prompts";
 let currentPrompt = "";
+
+function getSavedPrompts() {
+try {
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+return Array.isArray(saved) ? saved : [];
+} catch {
+return [];
+}
+}
+
+function savePrompts(prompts) {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(prompts));
+return true;
+} catch {
+$("status").textContent = "Could not save. Your browser storage may be full or disabled.";
+return false;
+}
+}
+
+function renderHistory() {
+const prompts = getSavedPrompts();
+const list = $("historyList");
+list.replaceChildren();
+
+if (prompts.length === 0) {
+const empty = document.createElement("div");
+empty.className = "history-empty";
+empty.textContent = "No saved prompts yet. Generate a prompt and click Save prompt.";
+list.appendChild(empty);
+return;
+}
+
+prompts.forEach(item => {
+const card = document.createElement("article");
+card.className = "history-item";
+
+const info = document.createElement("div");
+const title = document.createElement("h3");
+title.textContent = item.title;
+const date = document.createElement("p");
+date.textContent = "Saved " + item.date;
+info.append(title, date);
+
+const buttons = document.createElement("div");
+buttons.className = "history-buttons";
+
+const load = document.createElement("button");
+load.className = "btn secondary";
+load.type = "button";
+load.textContent = "Load";
+load.addEventListener("click", () => {
+currentPrompt = item.prompt;
+$("output").textContent = currentPrompt;
+$("copyBtn").disabled = false;
+$("downloadBtn").disabled = false;
+$("saveBtn").disabled = false;
+$("status").textContent = "Saved prompt loaded.";
+$("builder").scrollIntoView({behavior:"smooth"});
+});
+
+const remove = document.createElement("button");
+remove.className = "btn danger";
+remove.type = "button";
+remove.textContent = "Delete";
+remove.addEventListener("click", () => {
+const updated = getSavedPrompts().filter(p => p.id !== item.id);
+if (savePrompts(updated)) {
+renderHistory();
+$("status").textContent = "Saved prompt deleted.";
+}
+});
+
+buttons.append(load, remove);
+card.append(info, buttons);
+list.appendChild(card);
+});
+}
 
 $("promptForm").addEventListener("submit", event => {
 event.preventDefault();
@@ -166,7 +260,33 @@ currentPrompt += "\n\nBefore finishing, check that your answer follows the task 
 $("output").textContent = currentPrompt;
 $("copyBtn").disabled = false;
 $("downloadBtn").disabled = false;
+$("saveBtn").disabled = false;
 $("status").textContent = "Prompt generated successfully.";
+});
+
+$("saveBtn").addEventListener("click", () => {
+if (!currentPrompt) return;
+
+const prompts = getSavedPrompts();
+if (prompts.some(item => item.prompt === currentPrompt)) {
+$("status").textContent = "This prompt is already saved.";
+return;
+}
+
+const firstLine = currentPrompt.split("\n").find(line => line.trim()) || "Saved prompt";
+const title = firstLine.length > 65 ? firstLine.slice(0, 62) + "..." : firstLine;
+
+const item = {
+id: Date.now().toString(),
+title,
+prompt: currentPrompt,
+date: new Date().toLocaleString()
+};
+
+if (savePrompts([item, ...prompts])) {
+renderHistory();
+$("status").textContent = "Prompt saved successfully!";
+}
 });
 
 $("copyBtn").addEventListener("click", async () => {
@@ -194,6 +314,7 @@ currentPrompt = "";
 $("output").textContent = "Your generated prompt will appear here. Fill in the form and click Generate.";
 $("copyBtn").disabled = true;
 $("downloadBtn").disabled = true;
+$("saveBtn").disabled = true;
 $("status").textContent = "";
 });
 
@@ -208,6 +329,8 @@ $("task").focus();
 $("status").textContent = "Example loaded. You can edit it now.";
 });
 });
+
+renderHistory();
 })();
 </script>
 </body>
