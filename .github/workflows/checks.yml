@@ -1,0 +1,32 @@
+
+name: PromptForge Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  basic-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          test -s index.html
+          test -s README.md
+          test -s LICENSE
+          test -s CONTRIBUTING.md
+          test -s SECURITY.md
+
+      - name: Check HTML structure
+        run: |
+          grep -qi '<html' index.html
+          grep -qi '</html>' index.html
+          grep -qi '<head' index.html
+          grep -qi '<body' index.html
+          grep -qi '</body>' index.html
